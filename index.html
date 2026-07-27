@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realtech — ремонт компьютеров и ноутбуков в Петропавловске</title>
+<meta name="description" content="Ремонт компьютеров и ноутбуков в Петропавловске. 28 лет опыта, гарантия на все работы, честная диагностика. Замена матрицы, чистка, установка Windows, апгрейд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1E1A;        /* почти чёрный, тёплый */
+    --paper:#F4F2EC;      /* тёплая бумага */
+    --card:#FFFFFF;
+    --amber:#C58A2E;      /* янтарь / латунь */
+    --amber-d:#A6721F;
+    --green:#3E6B4F;      /* приборный зелёный */
+    --line:#E1DDD1;
+    --muted:#6E6B61;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    background:var(--paper);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.display{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.3px;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+  .amber{color:var(--amber)}
+
+  /* ---- Верхняя строка ---- */
+  .topbar{background:var(--ink);color:#EDE9DE;font-size:14px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 20px;flex-wrap:wrap}
+  .topbar b{color:#fff}
+  .topbar a{color:#EDE9DE;border-bottom:1px dashed #5b5a52}
+
+  /* ---- Шапка ---- */
+  header{position:sticky;top:0;z-index:40;background:rgba(244,242,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo-mark{width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--amber);display:grid;place-items:center;font-family:'Oswald';font-size:22px;font-weight:700}
+  .logo-txt b{font-family:'Oswald';font-size:21px;letter-spacing:.5px;display:block;line-height:1}
+  .logo-txt span{font-size:12px;color:var(--muted)}
+  .nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--green);color:#fff;padding:10px 18px;border-radius:9px;font-weight:700;font-size:15px}
+  .nav-cta:hover{background:#345a42}
+  @media(max-width:640px){.nav-cta span{display:none}}
+
+  /* ---- Hero ---- */
+  .hero{padding:64px 0 52px;position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Oswald';letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--amber-d);font-weight:600;margin-bottom:20px}
+  .eyebrow::before{content:"";width:30px;height:2px;background:var(--amber)}
+  .hero h1{font-size:clamp(34px,6vw,58px);margin-bottom:20px;max-width:15ch}
+  .hero h1 em{font-style:normal;color:var(--amber);position:relative;white-space:nowrap}
+  .hero p.lead{font-size:clamp(17px,2.4vw,21px);color:#40423c;max-width:52ch;margin-bottom:30px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:11px;font-weight:700;font-size:16px;transition:transform .12s,box-shadow .12s;cursor:pointer;border:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:#25D366;color:#0a2a16;box-shadow:0 6px 18px rgba(37,211,102,.28)}
+  .btn-call{background:var(--ink);color:#fff}
+  .btn-lg{font-size:17px;padding:16px 30px}
+  .hero-trust{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .trust-item{display:flex;align-items:center;gap:10px}
+  .trust-num{font-family:'Oswald';font-size:32px;font-weight:700;color:var(--ink);line-height:1}
+  .trust-lbl{font-size:13px;color:var(--muted);max-width:14ch}
+  .hero-bg{position:absolute;right:-80px;top:-40px;font-family:'Oswald';font-size:340px;font-weight:700;color:rgba(28,30,26,.035);z-index:1;pointer-events:none;user-select:none;line-height:1}
+
+  /* ---- Секции ---- */
+  section{padding:56px 0}
+  .sec-head{margin-bottom:36px}
+  .sec-head .eyebrow{margin-bottom:14px}
+  .sec-head h2{font-size:clamp(27px,4vw,40px);max-width:20ch}
+  .sec-head p{color:var(--muted);margin-top:12px;max-width:56ch;font-size:17px}
+
+  /* ---- Услуги ---- */
+  .services{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .svc{background:var(--card);padding:26px 24px;transition:background .15s}
+  .svc:hover{background:#FBFAF6}
+  .svc-ic{width:44px;height:44px;border-radius:10px;background:#F4EFE3;color:var(--amber-d);display:grid;place-items:center;margin-bottom:16px;font-size:22px}
+  .svc h3{font-size:19px;margin-bottom:7px;font-family:'Manrope';font-weight:700;letter-spacing:0}
+  .svc p{font-size:14.5px;color:var(--muted);margin-bottom:12px}
+  .svc .price{font-family:'Oswald';font-size:15px;color:var(--green);font-weight:600;letter-spacing:.5px}
+
+  /* ---- Почему мы ---- */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .why{padding:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative}
+  .why-num{font-family:'Oswald';font-size:14px;color:var(--amber);font-weight:700;letter-spacing:1px}
+  .why h3{font-size:20px;margin:10px 0 8px;font-family:'Manrope';font-weight:700}
+  .why p{font-size:15px;color:var(--muted)}
+
+  /* ---- Процесс ---- */
+  .steps{background:var(--ink);color:#EDE9DE}
+  .steps .eyebrow{color:var(--amber)}
+  .steps .sec-head h2{color:#fff}
+  .steps .sec-head p{color:#b3b0a6}
+  .step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;counter-reset:s}
+  .step{padding:24px;border:1px solid #34362f;border-radius:14px;background:#22241f;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:34px;height:34px;background:var(--amber);color:var(--ink);border-radius:9px;display:grid;place-items:center;font-family:'Oswald';font-weight:700;font-size:18px}
+  .step h3{margin:8px 0 7px;font-size:18px;color:#fff;font-family:'Manrope';font-weight:700}
+  .step p{font-size:14.5px;color:#b3b0a6}
+
+  /* ---- Отзывы ---- */
+  .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .stars{color:var(--amber);font-size:16px;letter-spacing:2px;margin-bottom:12px}
+  .rev p{font-size:15px;margin-bottom:16px}
+  .rev .who{display:flex;align-items:center;gap:11px}
+  .rev .ava{width:38px;height:38px;border-radius:50%;background:#EDE7D7;color:var(--amber-d);display:grid;place-items:center;font-weight:700;font-family:'Oswald'}
+  .rev .who b{font-size:14.5px;display:block}
+  .rev .who span{font-size:12.5px;color:var(--muted)}
+
+  /* ---- Форма / CTA ---- */
+  .cta{background:linear-gradient(160deg,#F4EFE3,#EDE7D7);border-top:1px solid var(--line)}
+  .cta-box{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:820px){.cta-box{grid-template-columns:1fr}}
+  .cta h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px}
+  .cta p{color:#514e46;font-size:17px;margin-bottom:22px}
+  .cta-phones{display:flex;flex-direction:column;gap:12px}
+  .cta-phone{display:flex;align-items:center;gap:13px;font-size:17px;font-weight:600}
+  .cta-phone .ic{width:42px;height:42px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-size:20px;border:1px solid var(--line)}
+  form{background:var(--card);padding:28px;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(28,30,26,.06)}
+  form h3{font-size:21px;margin-bottom:6px;font-family:'Manrope';font-weight:800}
+  form .sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#FBFAF6}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--amber);background:#fff}
+  form .btn{width:100%;justify-content:center;background:var(--green);color:#fff;margin-top:4px}
+  form .btn:hover{background:#345a42}
+  .form-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+
+  /* ---- Подвал ---- */
+  footer{background:var(--ink);color:#b3b0a6;padding:40px 0 34px;font-size:14.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer b{color:#fff;font-family:'Oswald';font-size:18px;letter-spacing:.5px}
+  footer a{color:#EDE9DE;border-bottom:1px dashed #4a4c44}
+
+  /* ---- Плавающие кнопки (моб.) ---- */
+  .float{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:11px}
+  .float a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:26px}
+  .float .wa{background:#25D366}
+  .float .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}
+  .float .ph{background:var(--ink);color:#fff;font-size:23px}
+  @media(min-width:900px){.float{display:none}}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Верхняя строка -->
+<div class="topbar"><div class="wrap">
+  <span>📍 Петропавловск, ул. Жумабаева 109, 1 этаж</span>
+  <span>Пн–Пт <b>10:30–18:30</b>, Сб <b>11:00–15:00</b> · <a href="tel:+77713645842">+7 771 364 58 42</a></span>
+</div></div>
+
+<!-- Шапка -->
+<header><div class="wrap">
+  <div class="logo">
+    <div class="logo-mark">R</div>
+    <div class="logo-txt"><b>REALTECH</b><span>ремонт компьютеров и ноутбуков</span></div>
+  </div>
+  <a class="nav-cta" href="https://wa.me/77713645842" target="_blank">💬 <span>Написать в WhatsApp</span></a>
+</div></header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">RT</div>
+  <div class="wrap">
+    <div class="eyebrow">28 лет в IT · сертифицированный мастер</div>
+    <h1 class="reveal">Ремонт компьютеров и ноутбуков, которому <em>можно доверять</em></h1>
+    <p class="lead reveal">Честная диагностика, понятная цена до начала работ и гарантия на всё, что делаем. В Петропавловске с первого компьютера в городе — и до сегодняшнего дня.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-wa btn-lg" href="https://wa.me/77713645842" target="_blank">💬 Написать в WhatsApp</a>
+      <a class="btn btn-call btn-lg" href="tel:+77713645842">📞 Позвонить мастеру</a>
+    </div>
+    <div class="hero-trust reveal">
+      <div class="trust-item"><span class="trust-num">28</span><span class="trust-lbl">лет опыта в IT</span></div>
+      <div class="trust-item"><span class="trust-num">14</span><span class="trust-lbl">дней гарантии минимум</span></div>
+      <div class="trust-item"><span class="trust-num">1&nbsp;день</span><span class="trust-lbl">типовой ремонт</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Услуги -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Что мы делаем</div>
+      <h2>Ремонт, апгрейд и настройка — под ключ</h2>
+      <p>От простой чистки до замены матрицы и модернизации. Берёмся за ноутбуки и настольные ПК любых марок.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><div class="svc-ic">🧹</div><h3>Чистка и термопаста</h3><p>Перегрев, шум кулера, тормоза в играх. Полная чистка от пыли, замена термопасты.</p><div class="price">от 5 000 ₸</div></div>
+      <div class="svc"><div class="svc-ic">🪟</div><h3>Установка Windows</h3><p>Переустановка системы с драйверами и программами. Клонирование на новый диск.</p><div class="price">от 6 500 ₸</div></div>
+      <div class="svc"><div class="svc-ic">🖥️</div><h3>Замена матрицы</h3><p>Разбитый или полосящий экран ноутбука. Подбираем и меняем матрицу под вашу модель.</p><div class="price">по модели</div></div>
+      <div class="svc"><div class="svc-ic">⚡</div><h3>Апгрейд SSD / ОЗУ</h3><p>Старый ноутбук тормозит? Установка SSD и добавление памяти ускоряют в разы.</p><div class="price">от 7 500 ₸</div></div>
+      <div class="svc"><div class="svc-ic">🔍</div><h3>Диагностика</h3><p>Не включается, зависает, перезагружается. Найдём причину и скажем честную цену.</p><div class="price">быстро</div></div>
+      <div class="svc"><div class="svc-ic">🏢</div><h3>Обслуживание бизнеса</h3><p>Компьютеры и оргтехника для офисов. Разовый ремонт или регулярная поддержка.</p><div class="price">договорная</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Почему мы -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Почему выбирают Realtech</div>
+      <h2>Опыт, который видно в работе</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why"><div class="why-num">01</div><h3>28 лет практики</h3><p>Не студент по видео с YouTube. За плечами — сотни ноутбуков и ПК, сертификаты МГТУ им. Баумана, Intel и Retratech.</p></div>
+      <div class="why"><div class="why-num">02</div><h3>Цена заранее</h3><p>Вы узнаёте стоимость до начала ремонта. Никаких «вскрыли — оказалось дороже» без вашего согласия.</p></div>
+      <div class="why"><div class="why-num">03</div><h3>Гарантия на всё</h3><p>На каждую работу и деталь — гарантия. Если что-то пошло не так по нашей вине, исправим бесплатно.</p></div>
+      <div class="why"><div class="why-num">04</div><h3>Честный подход</h3><p>Если ремонт невыгоден и проще купить новое — так и скажем. Нам важнее, чтобы вы вернулись снова.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Процесс -->
+<section class="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Как мы работаем</div>
+      <h2>Просто и прозрачно — от заявки до выдачи</h2>
+    </div>
+    <div class="step-grid">
+      <div class="step"><h3>Заявка</h3><p>Пишете в WhatsApp или звоните. Описываете проблему — подскажем, что делать.</p></div>
+      <div class="step"><h3>Диагностика</h3><p>Смотрим устройство, находим причину и называем точную цену до начала работ.</p></div>
+      <div class="step"><h3>Ремонт</h3><p>Согласовали — делаем. Типовые работы обычно занимают один день.</p></div>
+      <div class="step"><h3>Выдача</h3><p>Проверяем вместе с вами, выдаём с гарантией. Готово.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Отзывы клиентов</div>
+      <h2>Рейтинг 5.0 на 2GIS — 131 оценка</h2>
+      <p>Это живые отзывы наших клиентов с 2GIS. Полный список и маршрут — в карточке компании.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars">★★★★★</div><p>«Обращаюсь второй раз для ремонта ноутбука — сделали быстро и качественно, мастер Дмитрий. Рекомендую сервис-центр!»</p><div class="who"><div class="ava">И</div><div><b>Ирина Неклюдова</b><span>ремонт ноутбука</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Спасибо мастеру за быструю и отличную работу! После апгрейда ноутбук стал работать намного быстрее. Рекомендую!»</p><div class="who"><div class="ava">Ю</div><div><b>Юлия Кузьменко</b><span>апгрейд ноутбука</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Ноутбук отключался при запуске, не загружался Windows. Дмитрий почистил от пыли, заменил термопасту, обновил систему — теперь всё отлично работает.»</p><div class="who"><div class="ava">Н</div><div><b>Николай Шумячкин</b><span>чистка и Windows</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Обратился по замене матрицы на ноутбуке — остался очень доволен! Экран заменили аккуратно, всё подробно объяснили. Цены доступные. Рекомендую.»</p><div class="who"><div class="ava">Д</div><div><b>Дамир Нурикенов</b><span>замена матрицы</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Лучший сервис в городе! Мастер вежливый, объяснил причину поломки, сделали всего за 1 день, цена очень хорошая, бесплатно установили антивирус на год.»</p><div class="who"><div class="ava">А</div><div><b>Артём Гоманков</b><span>ремонт ноутбука</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Обращался в разные сервисы, никто не мог помочь неделю. Здесь за один день всё прекрасно сделали и ещё бесплатно обновили BIOS. Лучший сервис!»</p><div class="who"><div class="ava">Д</div><div><b>Денис Лесиков</b><span>сложная диагностика</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Замена клавиатуры на ноутбуке — помог подобрать модель, сам заказал, за полчаса поставил и проверил. Очень ответственно относится к работе!»</p><div class="who"><div class="ava">Н</div><div><b>Назгуль Сулейменова</b><span>замена клавиатуры</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Старенький компьютер словно сбросил десяток лет — почистили от пыли, заменили детали, установили ПО. Вежливо, быстро, доступные цены. Очень довольна!»</p><div class="who"><div class="ava">Т</div><div><b>Татьяна Цепелева</b><span>обслуживание ПК</span></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <a class="btn btn-call" href="https://2gis.kz/petropavlovsk/firm/70000001102906780/tab/reviews" target="_blank">Смотреть все 122 отзыва на 2GIS →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / форма -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <div class="eyebrow">Оставьте заявку</div>
+        <h2>Опишите проблему — ответим и подскажем цену</h2>
+        <p>Быстрее всего — написать в WhatsApp или позвонить. Или заполните форму, и мы свяжемся с вами.</p>
+        <div class="cta-phones">
+          <a class="cta-phone" href="tel:+77713645842"><span class="ic">📞</span> +7 771 364 58 42</a>
+          <a class="cta-phone" href="https://wa.me/77713645842" target="_blank"><span class="ic">💬</span> Написать в WhatsApp</a>
+          <a class="cta-phone" href="https://www.instagram.com/realtech.kz/" target="_blank"><span class="ic">📷</span> Мы в Instagram — примеры работ</a>
+          <span class="cta-phone"><span class="ic">📍</span> ул. Жумабаева 109, 1 этаж</span>
+        </div>
+      </div>
+      <form onsubmit="return sendForm(event)">
+        <h3>Заявка на ремонт</h3>
+        <div class="sub">Перезвоним или напишем в течение рабочего дня</div>
+        <div class="field"><label>Ваше имя</label><input type="text" name="name" placeholder="Как к вам обращаться" required></div>
+        <div class="field"><label>Телефон или WhatsApp</label><input type="tel" name="phone" placeholder="+7 ___ ___ __ __" required></div>
+        <div class="field"><label>Что случилось с устройством</label><textarea name="problem" rows="3" placeholder="Например: ноутбук HP, не включается" required></textarea></div>
+        <button class="btn" type="submit">Отправить заявку</button>
+        <div class="form-note">Нажимая кнопку, вы соглашаетесь на обработку заявки для связи с вами</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Подвал -->
+<footer><div class="wrap">
+  <div>
+    <b>REALTECH</b><br>
+    Ремонт компьютеров и ноутбуков<br>
+    Петропавловск, ул. Жумабаева 109, 1 этаж
+  </div>
+  <div>
+    Пн–Пт 10:30–18:30, Сб 11:00–15:00<br>
+    <a href="tel:+77713645842">+7 771 364 58 42</a><br>
+    <a href="https://wa.me/77713645842" target="_blank">WhatsApp</a> · <a href="https://www.instagram.com/realtech.kz/" target="_blank">Instagram</a>
+  </div>
+</div></footer>
+
+<!-- Плавающие кнопки -->
+<div class="float">
+  <a class="wa" href="https://wa.me/77713645842" target="_blank" aria-label="WhatsApp">💬</a>
+  <a class="ig" href="https://www.instagram.com/realtech.kz/" target="_blank" aria-label="Instagram">📷</a>
+  <a class="ph" href="tel:+77713645842" aria-label="Позвонить">📞</a>
+</div>
+
+<script>
+  // Плавное появление секций
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Отправка формы в WhatsApp (без сервера)
+  function sendForm(e){
+    e.preventDefault();
+    const f=e.target;
+    const name=f.name.value.trim(), phone=f.phone.value.trim(), problem=f.problem.value.trim();
+    const text=`Здравствуйте! Заявка на ремонт с сайта:%0AИмя: ${name}%0AТелефон: ${phone}%0AПроблема: ${problem}`;
+    window.open(`https://wa.me/77713645842?text=${text}`,'_blank');
+    return false;
+  }
+</script>
+</body>
+</html>
